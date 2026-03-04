@@ -112,7 +112,7 @@ export default function Navbar() {
             </Link>
             <Link
               href="/"
-              className={`text-sm transition-colors antialiased ${
+              className={`text-sm font-bold transition-colors antialiased ${
                 pathname === '/' ? 'text-black' : 'text-gray-500 hover:text-black'
               }`}
             >
@@ -120,11 +120,19 @@ export default function Navbar() {
             </Link>
             <Link
               href="/create"
-              className={`text-sm transition-colors antialiased ${
+              className={`text-sm font-bold transition-colors antialiased ${
                 pathname === '/create' ? 'text-black' : 'text-gray-500 hover:text-black'
               }`}
             >
               Create
+            </Link>
+            <Link
+              href="/fees"
+              className={`text-sm font-bold transition-colors antialiased ${
+                pathname === '/fees' ? 'text-black' : 'text-gray-500 hover:text-black'
+              }`}
+            >
+              Fees
             </Link>
           </div>
 
