@@ -27,8 +27,8 @@ export default function CoinHeader({
         className="w-16 h-16 rounded-lg object-cover"
       />
       <div className="flex-1">
-        <h1 className="text-2xl font-bold text-white">{ticker}</h1>
-        <span className="text-sm text-gray-400">{name}</span>
+        <h1 className="text-2xl font-bold text-black">{ticker}</h1>
+        <span className="text-sm text-gray-500">{name}</span>
       </div>
       {/* Social Links */}
       <div className="flex gap-2">
@@ -36,9 +36,9 @@ export default function CoinHeader({
           <button
             onClick={() => window.open(xLink, '_blank')}
             className="p-2 rounded-lg hover:opacity-80 transition-opacity cursor-pointer"
-            style={{ backgroundColor: 'rgba(255, 255, 255, 0.1)' }}
+            style={{ backgroundColor: '#f5f5f5' }}
           >
-            <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <svg className="w-4 h-4 text-black" fill="currentColor" viewBox="0 0 24 24">
               <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
             </svg>
           </button>
@@ -47,26 +47,26 @@ export default function CoinHeader({
           <button
             onClick={() => window.open(telegramLink, '_blank')}
             className="p-2 rounded-lg hover:opacity-80 transition-opacity cursor-pointer"
-            style={{ backgroundColor: 'rgba(255, 255, 255, 0.1)' }}
+            style={{ backgroundColor: '#f5f5f5' }}
           >
-            <TelegramLogo size={16} weight="regular" className="text-white" />
+            <TelegramLogo size={16} weight="regular" className="text-black" />
           </button>
         )}
         {websiteLink && (
           <button
             onClick={() => window.open(websiteLink, '_blank')}
             className="p-2 rounded-lg hover:opacity-80 transition-opacity cursor-pointer"
-            style={{ backgroundColor: 'rgba(255, 255, 255, 0.1)' }}
+            style={{ backgroundColor: '#f5f5f5' }}
           >
-            <Globe size={16} weight="regular" className="text-white" />
+            <Globe size={16} weight="regular" className="text-black" />
           </button>
         )}
         <button
           onClick={() => contractAddress && navigator.clipboard.writeText(contractAddress)}
           className="p-2 rounded-lg hover:opacity-80 transition-opacity cursor-pointer"
-          style={{ backgroundColor: 'rgba(255, 255, 255, 0.1)' }}
+          style={{ backgroundColor: '#f5f5f5' }}
         >
-          <CopySimple size={16} weight="regular" className="text-white" />
+          <CopySimple size={16} weight="regular" className="text-black" />
         </button>
       </div>
     </div>

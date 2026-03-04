@@ -2,21 +2,21 @@
 
 export default function Footer() {
   return (
-    <footer className="w-full py-2 fixed bottom-0 left-0 right-0 z-40" style={{ backgroundColor: '#0a0a0a' }}>
+    <footer className="w-full py-2 fixed bottom-0 left-0 right-0 z-40" style={{ backgroundColor: '#ffffff', borderTop: '1px solid #e5e5e5' }}>
       <div className="px-6">
         <div className="flex items-center justify-center relative">
           {/* Centered - Copyright */}
-          <div className="text-xs text-gray-400">
-            © {new Date().getFullYear()} GitShare. All rights reserved.
+          <div className="text-xs text-gray-500">
+            © {new Date().getFullYear()} Frens. All rights reserved.
           </div>
           
           {/* Right - Social Links (absolute positioning) */}
           <div className="absolute right-0 flex items-center gap-4">
             <a
-              href="https://x.com/gitsharegg"
+              href="https://x.com/pumpwithfriens"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-400 hover:text-white transition-colors cursor-pointer"
+              className="text-gray-500 hover:text-black transition-colors cursor-pointer"
               aria-label="Follow us on X"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">

@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { getAllCoins } from '@/lib/services/coinService';
 import { CoinData } from '@/types/coin';
-import { Globe, ChartLineUp, Lightning, MagnifyingGlass, Rocket } from 'phosphor-react';
+import { Globe, ChartLineUp, Lightning, MagnifyingGlass, Rocket, Crown, Question } from 'phosphor-react';
 import Link from 'next/link';
 
 type SortOption = 'marketCap' | 'new';
@@ -14,6 +14,7 @@ export default function Home() {
   const [searchQuery, setSearchQuery] = useState('');
   const [showSearchDropdown, setShowSearchDropdown] = useState(false);
   const [searchResults, setSearchResults] = useState<CoinData[]>([]);
+  const [showKingTooltip, setShowKingTooltip] = useState(false);
 
   useEffect(() => {
     const loadData = async () => {
@@ -100,129 +101,124 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: '#09090b' }}>
+    <div className="min-h-screen" style={{ backgroundColor: '#f5f6f8' }}>
       <main className="w-full">
-        {/* Hero Section */}
-        <div className="max-w-7xl mx-auto px-6 pt-16 pb-12">
-          {/* Hero Text */}
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">
-            <span style={{ color: '#f97316' }}>IPO</span>{' '}
-            <span className="text-white">Your Website</span>
-          </h1>
-
-          {/* Subtitle */}
-          <p className="text-base text-gray-400 max-w-2xl">
-            The stock market for the indie web. Tokenize your website, sell shares via IPO, 
-            and auto-split revenue to holders.
-          </p>
-        </div>
-
         {/* Coins Section */}
-        <div id="coins-section" className="pb-12">
+        <div id="coins-section" className="pt-16 pb-12">
           <div className="max-w-7xl mx-auto px-6">
-            {/* Filter Tabs and Search */}
-            <div className="flex items-center justify-between mb-6 flex-wrap gap-4">
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => setSortBy('marketCap')}
-                  className="flex items-center gap-1.5 px-4 py-2 font-semibold text-sm cursor-pointer transition-all select-none"
-                  style={{
-                    backgroundColor: sortBy === 'marketCap' ? '#f97316' : 'transparent',
-                    color: sortBy === 'marketCap' ? '#ffffff' : '#9ca3af',
-                  }}
-                  onMouseDown={(e) => e.preventDefault()}
-                >
-                  <ChartLineUp size={16} weight="regular" />
-                  Market cap
-                </button>
-                <button
-                  onClick={() => setSortBy('new')}
-                  className="flex items-center gap-1.5 px-4 py-2 font-semibold text-sm cursor-pointer transition-all select-none"
-                  style={{
-                    backgroundColor: sortBy === 'new' ? '#f97316' : 'transparent',
-                    color: sortBy === 'new' ? '#ffffff' : '#9ca3af',
-                  }}
-                  onMouseDown={(e) => e.preventDefault()}
-                >
-                  <Lightning size={16} weight="regular" />
-                  New
-                </button>
-              </div>
+            {/* King of the Hill Featured Section */}
+            {coins.length > 0 && (() => {
+              const kingCoin = [...coins]
+                .filter(c => c.status === 'active')
+                .sort((a, b) => (b.marketCap || 0) - (a.marketCap || 0))[0];
               
-              {/* Search */}
-              <form onSubmit={handleSearch} className="relative">
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => handleSearchChange(e.target.value)}
-                  onFocus={() => searchResults.length > 0 && setShowSearchDropdown(true)}
-                  onBlur={() => setTimeout(() => setShowSearchDropdown(false), 200)}
-                  placeholder="Search by name or address..."
-                  className="pl-10 pr-4 py-2 text-sm focus:outline-none text-white placeholder-gray-500 w-64"
-                  style={{ backgroundColor: '#0f0f0f' }}
-                />
-                <MagnifyingGlass size={16} weight="regular" className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
-                
-                {/* Search Dropdown */}
-                {showSearchDropdown && searchResults.length > 0 && (
+              return kingCoin ? (
+                <div className="mb-6">
                   <div 
-                    className="absolute top-full left-0 right-0 mt-2 rounded-lg overflow-hidden shadow-xl z-50"
-                    style={{ backgroundColor: '#0f0f0f', border: '1px solid #1f1f1f' }}
+                    className="cursor-pointer transition-all hover:opacity-90 rounded-lg p-4"
+                    onClick={() => window.location.href = `/coin/${kingCoin.contractAddress}`}
+                    style={{ backgroundColor: '#ffffff' }}
                   >
-                    {searchResults.map((coin) => (
-                      <button
-                        key={coin.id}
-                        type="button"
-                        onClick={() => coin.contractAddress && handleSelectResult(coin.contractAddress)}
-                        className="w-full px-3 py-2 flex items-center gap-2 transition-colors cursor-pointer text-left"
-                        onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.05)'}
-                        onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
-                      >
-                        <img 
-                          src={coin.image} 
-                          alt={coin.name}
-                          className="w-8 h-8 rounded-lg object-cover flex-shrink-0"
-                        />
-                        <div className="flex-1 min-w-0">
-                          <div className="text-xs font-bold text-white truncate">{coin.name}</div>
-                          <div className="text-xs text-gray-400 truncate">{coin.ticker}</div>
+                    <div className="flex items-center gap-3">
+                      <Crown size={24} weight="fill" style={{ color: '#14F195' }} />
+                      <img 
+                        src={kingCoin.image} 
+                        alt={kingCoin.name}
+                        className="w-14 h-14 rounded-lg object-cover flex-shrink-0"
+                      />
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-1 mb-0.5 relative">
+                          <p className="text-xs text-gray-500">King of the Hill</p>
+                          <div 
+                            className="relative"
+                            onMouseEnter={() => setShowKingTooltip(true)}
+                            onMouseLeave={() => setShowKingTooltip(false)}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setShowKingTooltip(!showKingTooltip);
+                            }}
+                          >
+                            <Question size={14} weight="fill" className="text-gray-400 cursor-help" />
+                            {showKingTooltip && (
+                              <div 
+                                className="absolute left-0 top-6 z-50 p-2 rounded text-xs whitespace-nowrap"
+                                style={{ backgroundColor: '#000000', color: '#ffffff', minWidth: '200px' }}
+                                onClick={(e) => e.stopPropagation()}
+                              >
+                                Tokens with the highest volume receive 100% of creator fee buybacks
+                              </div>
+                            )}
+                          </div>
                         </div>
-                        <div className="text-xs font-bold text-green-400">
-                          ${(coin.marketCap || 0) >= 1000000 
-                            ? `${((coin.marketCap || 0) / 1000000).toFixed(1)}M`
-                            : `${((coin.marketCap || 0) / 1000).toFixed(1)}K`}
-                        </div>
-                      </button>
-                    ))}
+                        <h3 className="text-base font-bold text-black truncate">{kingCoin.name}</h3>
+                        <p className="text-xs text-gray-600">${kingCoin.ticker}</p>
+                      </div>
+                      <div className="text-right flex-shrink-0">
+                        <p className="text-xs text-gray-500 mb-0.5">Market Cap</p>
+                        <p className="text-base font-bold" style={{ color: '#14F195' }}>
+                          ${(kingCoin.marketCap || 0) >= 1000000 
+                            ? `${((kingCoin.marketCap || 0) / 1000000).toFixed(2)}M`
+                            : `${((kingCoin.marketCap || 0) / 1000).toFixed(2)}K`}
+                        </p>
+                      </div>
+                    </div>
                   </div>
-                )}
-              </form>
+                </div>
+              ) : null;
+            })()}
+
+            {/* Filter Tabs */}
+            <div className="flex items-center gap-2 mb-6">
+              <button
+                onClick={() => setSortBy('marketCap')}
+                className="px-4 py-2 text-sm cursor-pointer transition-all select-none rounded-full"
+                style={{
+                  backgroundColor: sortBy === 'marketCap' ? '#000000' : '#e5e7eb',
+                  color: sortBy === 'marketCap' ? '#ffffff' : '#6b7280',
+                  fontWeight: 500,
+                }}
+                onMouseDown={(e) => e.preventDefault()}
+              >
+                Market cap
+              </button>
+              <button
+                onClick={() => setSortBy('new')}
+                className="px-4 py-2 text-sm cursor-pointer transition-all select-none rounded-full"
+                style={{
+                  backgroundColor: sortBy === 'new' ? '#000000' : '#e5e7eb',
+                  color: sortBy === 'new' ? '#ffffff' : '#6b7280',
+                  fontWeight: 500,
+                }}
+                onMouseDown={(e) => e.preventDefault()}
+              >
+                New
+              </button>
             </div>
 
             {/* Coins List */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px" style={{ backgroundColor: '#1f1f1f' }}>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {/* Real coins */}
               {filteredCoins.map((coin) => (
                 <div 
                   key={coin.id}
-                  className="cursor-pointer transition-colors hover:opacity-80"
+                  className="cursor-pointer transition-colors hover:opacity-80 rounded-lg"
                   onClick={() => window.location.href = `/coin/${coin.contractAddress}`}
-                  style={{ backgroundColor: '#0a0a0a' }}
+                  style={{ backgroundColor: '#ffffff' }}
                 >
-                  <div className="p-4">
-                    <div className="flex items-start gap-3 mb-3">
+                  <div className="p-4 h-full flex flex-col">
+                    <div className="flex items-start gap-3">
                       <img 
                         src={coin.image} 
                         alt={coin.name}
-                        className="w-12 h-12 rounded object-cover flex-shrink-0"
+                        className="w-12 h-12 rounded-lg object-cover flex-shrink-0"
                       />
                       <div className="flex-1 min-w-0">
-                        <h3 className="text-white font-bold text-sm mb-0.5">{coin.name}</h3>
+                        <h3 className="text-black font-bold text-sm mb-0.5">{coin.name}</h3>
                         <p className="text-gray-500 text-xs">${coin.ticker} • {coin.createdBy ? `${coin.createdBy.slice(0, 4)}...${coin.createdBy.slice(-4)}` : 'Anonymous'}</p>
                       </div>
                       <div className="text-right flex-shrink-0">
                         <p className="text-xs text-gray-500 mb-0.5">MCAP</p>
-                        <p className="text-sm font-bold text-white">
+                        <p className="text-sm font-bold text-black">
                           ${(coin.marketCap || 0) >= 1000000 
                             ? `${((coin.marketCap || 0) / 1000000).toFixed(1)}M`
                             : `${((coin.marketCap || 0) / 1000).toFixed(1)}K`}
@@ -230,38 +226,10 @@ export default function Home() {
                       </div>
                     </div>
                     
-                    {coin.description && (
-                      <p className="text-xs text-gray-500 mb-2 line-clamp-2">{coin.description}</p>
-                    )}
-                    
-                    <div className="flex items-center justify-between text-xs text-gray-600">
-                      <span>0 commits</span>
-                      <span>$0 PRIZE POOL</span>
-                    </div>
-                  </div>
-                </div>
-              ))}
-              
-              {/* Placeholder cards */}
-              {Array.from({ length: Math.max(0, 9 - filteredCoins.length) }).map((_, i) => (
-                <div key={`placeholder-${i}`} style={{ backgroundColor: '#0a0a0a' }}>
-                  <div className="p-4">
-                    <div className="flex items-start gap-3 mb-3">
-                      <div className="w-12 h-12 rounded flex-shrink-0" style={{ backgroundColor: '#1a1a1a' }}></div>
-                      <div className="flex-1">
-                        <div className="h-3 w-24 mb-1 rounded" style={{ backgroundColor: '#1a1a1a' }}></div>
-                        <div className="h-2 w-32 rounded" style={{ backgroundColor: '#1a1a1a' }}></div>
-                      </div>
-                      <div className="text-right flex-shrink-0">
-                        <div className="h-2 w-8 mb-1 rounded ml-auto" style={{ backgroundColor: '#1a1a1a' }}></div>
-                        <div className="h-3 w-16 rounded" style={{ backgroundColor: '#1a1a1a' }}></div>
-                      </div>
-                    </div>
-                    <div className="h-2 w-full mb-1 rounded" style={{ backgroundColor: '#1a1a1a' }}></div>
-                    <div className="h-2 w-3/4 mb-2 rounded" style={{ backgroundColor: '#1a1a1a' }}></div>
-                    <div className="flex items-center justify-between">
-                      <div className="h-2 w-16 rounded" style={{ backgroundColor: '#1a1a1a' }}></div>
-                      <div className="h-2 w-20 rounded" style={{ backgroundColor: '#1a1a1a' }}></div>
+                    <div className="mt-2 h-10">
+                      {coin.description && (
+                        <p className="text-xs text-gray-600 line-clamp-2">{coin.description}</p>
+                      )}
                     </div>
                   </div>
                 </div>

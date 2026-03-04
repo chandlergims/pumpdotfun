@@ -29,12 +29,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <title>GitShare</title>
+        <title>Friens</title>
         <meta name="description" content="The stock market for the indie web" />
-        <link rel="icon" href="/GITSHARE.png" />
-        <meta property="og:title" content="GitShare" />
+        <link rel="icon" href="/Untitled design - 2026-03-03T190738.381.png" />
+        <meta property="og:title" content="Friens" />
         <meta property="og:description" content="The stock market for the indie web" />
-        <meta property="og:image" content="/GITSHARE.png" />
+        <meta property="og:image" content="/Untitled design - 2026-03-03T190738.381.png" />
       </head>
       <body className="antialiased">
         <PrivyProvider

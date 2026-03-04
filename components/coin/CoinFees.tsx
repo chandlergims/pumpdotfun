@@ -6,18 +6,18 @@ interface CoinFeesProps {
 
 export default function CoinFees({ createdBy }: CoinFeesProps) {
   return (
-    <div>
-      <h3 className="text-sm font-semibold text-white mb-3">Fees earned</h3>
+    <div className="p-4 rounded-lg" style={{ backgroundColor: '#ffffff' }}>
+      <h3 className="text-sm font-semibold text-black mb-3">Fees earned</h3>
       <div className="space-y-2">
         <div className="flex justify-between items-center">
           <span className="text-xs text-gray-500">Total Fees</span>
-          <span className="text-sm font-semibold text-white">$0</span>
+          <span className="text-sm font-semibold text-black">$0</span>
         </div>
         <div className="flex justify-between items-center">
           <span className="text-xs text-gray-500">Creator</span>
           <button
             onClick={() => createdBy && navigator.clipboard.writeText(createdBy)}
-            className="text-xs font-mono text-gray-400 hover:text-white transition-colors flex items-center gap-1 cursor-pointer"
+            className="text-xs font-mono text-gray-500 hover:text-black transition-colors flex items-center gap-1 cursor-pointer"
             title="Click to copy creator address"
           >
             {createdBy?.slice(0, 4)}...{createdBy?.slice(-4)}
